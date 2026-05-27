@@ -174,7 +174,13 @@ if question:
                 with client.messages.stream(
                     model="claude-sonnet-4-6",
                     max_tokens=512,
-                    system=system_prompt,
+                    system=[
+                        {
+                            "type": "text",
+                            "text": system_prompt,
+                            "cache_control": {"type": "ephemeral"},
+                        }
+                    ],
                     messages=[{"role": "user", "content": user_message}],
                 ) as stream:
                     yield from stream.text_stream

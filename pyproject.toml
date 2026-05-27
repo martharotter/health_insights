@@ -9,5 +9,11 @@ dependencies = [
     "plotly>=5.20.0",
     "scipy>=1.12.0",
     "anthropic>=0.40.0",
+    # Required by Plotly's trendline="ols" (px.scatter); not a hard Plotly dep
     "statsmodels>=0.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
 ]
